@@ -11,3 +11,4 @@ General flow for writing and running Odoo Python backend tests, scoped to the mo
 6. Spanning more than one module, or excluding a known-slow test: comma-separate tags, prefix with `-` to subtract — e.g. `--test-tags module_a,module_b,-slow`.
 7. Verify per **principle-prove-it-works**: a FAIL or ERROR anywhere in the scoped output is blocking. Re-run the same `--test-tags` command after a fix; don't widen the run just to double-check, and don't declare done against a subset of the output.
 8. Report: the module(s)/tag(s) run, the exact `--test-tags` value used, and the pass/fail count.
+9. Write each test's docstring as Given/When/Then (see Scenario wording in `SKILL.md`), one clause per line, so `coverage-audit` and `manual-qa-plan` can reuse it. If the request also describes a UI flow, run `playbooks/integration-testing.md` too.
