@@ -16,13 +16,19 @@ Five playbooks: one per Odoo test kind, each scoping its own run instead of re-e
 |---|---|
 | Python business logic, models, constraints, access rights | `playbooks/backend-testing.md` |
 | A JS unit (component, service, util function) in isolation, no real server | `playbooks/js-testing.md` |
-| A full click-through flow against a real running server (web client + backend together) | `playbooks/integration-testing.md` |
+| A full click-through / end-to-end flow against a real running server (web client + backend together) | `playbooks/integration-testing.md` |
 | What tests a module is missing — happy and sad path, across every kind | `playbooks/coverage-audit.md` |
 | A click-through plan a non-developer can run by hand, no code | `playbooks/manual-qa-plan.md` |
+
+Before writing anything, name which rows apply. A request that spans a business flow *and* a UI flow (for example "end-to-end sale order → invoice → payment") needs both the backend and the integration playbook: read both, don't stop at the first match.
 
 A single feature usually needs more than one kind — backend tests for the logic, a tour for the flow that exercises it end-to-end. Don't substitute one for the other: Hoot mocks the server, so it never proves a real end-to-end path; a tour is slow and browser-bound, so it's the wrong tool for a pure JS function's logic. `coverage-audit` and `manual-qa-plan` are different in kind from the other three: neither runs or writes automated tests — `coverage-audit` reports which of the other three playbooks still needs to be run against which unit, and `manual-qa-plan` turns that same ground truth into a document a human runs by hand instead of code the system runs.
 
 Copy the matching playbook's steps into the todo list the way any `nalgene-mode` playbook is copied in.
+
+## Scenario wording
+
+Phrase every scenario as Given/When/Then so the same text serves the author, the reviewer, and `coverage-audit` / `manual-qa-plan`: a tour's step `content` (see `playbooks/integration-testing.md`), a Python test's docstring, a Hoot test's name or comment. One clause per line, no second document to keep in sync.
 
 ## Why
 
