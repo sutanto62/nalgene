@@ -12,6 +12,6 @@ A claim of "it works" is worth nothing until something ran and showed it. Tests 
 
 **Pattern:**
 - Bug fix: paste the failing repro, then the same repro passing after the fix.
-- Feature: exercise the real path — run the app, hit the endpoint, render the screen. Don't infer behavior from the diff.
+- Feature: exercise the real path — run the app, hit the endpoint, render the screen. Don't infer behavior from the diff. Also name the signal that would show it was worth building (user value, performance, risk) and how you'll read it. A responding endpoint shows it runs, not that it helps; if the signal can't be read yet, say what to measure and when.
 - Performance claim: measure before and after on the same input, state the method. A plausible number with no run behind it doesn't ship.
 - "Should work now" and "this looks correct" are not verification. Either you ran it, or say you didn't.

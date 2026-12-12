@@ -6,15 +6,16 @@ State a goal and how you'll know it's done:
 /nalgene-mode add a "resend invite" button to the team settings page. done when a resent invite shows a new expiry and the old link 410s.
 ```
 
-`nalgene-mode` restates the goal and the check, picks one of seven playbooks, says why, and runs the rest without you hand-picking skills.
+`nalgene-mode` restates the goal and the check, picks one of eight playbooks, says why, and runs the rest without you hand-picking skills.
 
-## The seven playbooks
+## The eight playbooks
 
 | Signal | Playbook |
 |---|---|
 | Bug, regression, "X doesn't work" | `bug-fix` — reproduce first, root-cause, smallest fix, re-run the repro |
 | New capability, endpoint, screen, behavior | `feature` — gate, build against the approved spec, verify the real path |
 | Restructuring with no behavior change | `refactor` — default to deletion, behavior-preserving at every commit |
+| Unsolved design, compare two or three alternatives before proposing | `design-spike` — one worktree and agent per alternative, observed results side by side, no ranking |
 | Stale or orphaned git worktrees, reclaiming disk space | `worktree-cleanup` — audit, pause on uncommitted work, prune the confirmed set, reclaim ecosystem caches |
 | Reviewing a diff or PR for quality | `code-review` — detect the language, open its `references/<language>-code-review-checklist.md`, layer Google eng-practices' process standard on top |
 | Verified work ready to ship, opening a PR | `create-pr` — rebase onto the integration branch, defer to the repo's own `.github/pull_request_template.md` if it has one, otherwise write the PR with `technical-writing` and `plain-speech`, open it ready |

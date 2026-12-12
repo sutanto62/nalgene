@@ -12,6 +12,7 @@ Give a goal in plain words and how you'll know it's done. This skill picks a pla
 
 - Bug, regression, "X doesn't work" → `playbooks/bug-fix.md`.
 - New capability, endpoint, screen, or behavior → `playbooks/feature.md`.
+- Design is unsolved and you want to compare two or three alternatives before committing → `playbooks/design-spike.md`.
 - Restructuring with no behavior change → `playbooks/refactor.md`.
 - Stale or orphaned git worktrees, reclaiming disk space → `playbooks/worktree-cleanup.md`.
 - Reviewing a diff or PR for quality → `playbooks/code-review.md`.

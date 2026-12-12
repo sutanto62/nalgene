@@ -1,6 +1,6 @@
 ### Feature
 
-1. If you can't yet say what the design should be, discover before proposing: state the assumptions as hypotheses, build two or three cheap alternatives (each in its own worktree), and report what each one actually did — observed behavior, no ranking (**principle-report-dont-recommend**). Skip when the design is already clear; say so.
+1. If you can't yet say what the design should be, discover before proposing: state the assumptions as hypotheses, run **design-spike** (`design-spike.md`) to try two or three cheap alternatives and report what each one actually did. Skip when the design is already clear; say so.
 2. Read `openspec-gate`'s `SKILL.md` and follow it — propose before you build, with the Unknowns note filled from step 1.
 3. Name the data shape and where it lives before writing logic.
 4. Implement against the approved proposal's spec deltas and tasks, not a freehand interpretation of the conversation.
