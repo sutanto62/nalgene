@@ -10,15 +10,17 @@ Non-trivial work gets a change proposal before code. `nalgene-mode` calls this a
 
 ## Is this non-trivial?
 
-Gate it if the change adds or changes user-facing behavior or an API, crosses more than one module or package, or something other than you will rely on the result. Skip the gate for typos, one-line guards, dependency bumps, or local renames with no behavior change — say so instead of running this skill.
+Gate it if the change adds or changes user-facing behavior or an API, crosses more than one module or package, or something other than you will rely on the result. Also treat it as non-trivial when the design problem is still unsolved — you can't yet say what the change should look like, only what outcome you want. Run a short discovery pass first (see **Steps**, step 3) so the proposal rests on evidence, not guesses.
+
+Skip the gate for typos, one-line guards, dependency bumps, or local renames with no behavior change — say so instead of running this skill.
 
 ## Steps
 
 1. Check for an existing proposal: `openspec list`. If one already covers this work, use it — don't create a duplicate.
 2. If none exists, create one: `openspec new change <change-name>`. Use a short kebab-case name describing the change, not a ticket number.
-3. Write the proposal: what changes, the spec deltas, the task breakdown. Run `openspec instructions --change <change-name>` for this project's enriched template and fill that in — don't invent a different structure.
+3. Write the proposal: what changes, the spec deltas, the task breakdown, and an **Unknowns** note — each assumption you haven't verified and how you'll find out. If the design is unsolved, find out first: try two or three cheap alternatives and base the proposal on what you observed. Run `openspec instructions --change <change-name>` for this project's enriched template and fill that in — don't invent a different structure.
 4. Validate before implementing: `openspec validate <change-name>`. Fix every reported error; don't start code against an invalid proposal.
-5. Implement against the approved tasks only. If implementation reveals the proposal was wrong, stop and update the proposal first — don't let code and spec drift apart.
+5. Implement against the approved tasks only. Implementation will sometimes prove an assumption wrong — that is how Unknowns get resolved. When it does, stop and update the proposal first; don't let code and spec drift apart.
 6. When the change ships, archive it: `openspec archive <change-name>`. This folds the delta into the main specs. An unarchived change is unfinished work, not just unfinished code.
 
 ## Why
