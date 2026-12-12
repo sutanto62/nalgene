@@ -1,6 +1,6 @@
 # 5. Gate non-trivial changes
 
-`openspec-gate` drives openspec's propose → validate → implement → archive loop. `nalgene-mode` calls it automatically for anything that adds or changes user-facing behavior or an API, or crosses more than one module. Call it directly for the same situations outside a `nalgene-mode` run:
+`openspec-gate` drives openspec's propose → validate → implement → archive loop. `nalgene-mode` calls it automatically for anything that adds or changes user-facing behavior or an API, or crosses more than one module, or whose design is still unsolved. Call it directly for the same situations outside a `nalgene-mode` run:
 
 ```text
 /openspec-gate propose the schema change for splitting billing_address into billing and shipping
@@ -10,9 +10,9 @@
 
 1. `openspec list` — reuse an existing proposal instead of duplicating it.
 2. `openspec new change <change-name>` — kebab-case, describes the change, not a ticket number.
-3. Write the proposal with `openspec instructions --change <change-name>`'s template — spec deltas and task breakdown, not a freehand structure.
+3. Write the proposal with `openspec instructions --change <change-name>`'s template — spec deltas and task breakdown, and an Unknowns note (what you haven't verified and how you'll find out), not a freehand structure. If the design is unsolved, try two or three cheap alternatives first and write the proposal from what you observed.
 4. `openspec validate <change-name>` — fix every error before implementing against it.
-5. Implement against the approved tasks. Proposal turns out wrong mid-implementation → stop and fix the proposal first, don't let code and spec drift.
+5. Implement against the approved tasks. An assumption turns out wrong mid-implementation → that's expected; stop and fix the proposal first, don't let code and spec drift.
 6. `openspec archive <change-name>` on ship — an unarchived change is unfinished work, not just unfinished code.
 
 ## When to skip it

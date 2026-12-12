@@ -55,6 +55,6 @@ No **Framework** entries currently — every stack-specific principle discovered
 2. Pick the playbook. Say which one and why.
 3. Read `openspec-gate`'s `SKILL.md` in full and follow it, unless trivial (say why if skipped) — its `disable-model-invocation: true` blocks the `Skill` tool, so load it from disk like the Principles section (see `docs/harness/claude-code.md`; no such restriction on Cursor).
 4. Follow the playbook. Name the principle that shaped any non-obvious choice, citing only ones whose leaf you actually read this run.
-5. Report: what changed, how it was verified, what's still open.
+5. Report: what changed, how it was verified, what we learned (which assumptions changed), what's still open.
 
 A question about which skill fits a situation, not a task to do, goes to **nalgene-help** instead.
