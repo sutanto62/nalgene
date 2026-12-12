@@ -45,6 +45,7 @@ Read these from the `nalgene-mode` plugin. Do not copy their contents into this 
 ### Odoo gate
 
 - **Reuse and extend.** Apply **principle-odoo-reuse-extend** (leaf, this plugin): before scaffolding, spawn an explorer to check whether Community or Enterprise already covers the feature, in full or in part, and keep custom modules from depending on each other directly.
+- **More than one way to extend.** When the reuse check finds two or more plausible approaches (for example a new model, a field on an existing one, or an existing Odoo feature) and the design is still unsolved, match `nalgene-mode`'s `playbooks/design-spike.md` before scaffolding. Feed the explorer's findings into its framing step.
 - In a matched **Feature** or **Bug fix** playbook, this gate opens the build order: follow `references/odoo-feature.md` instead of improvising one. In a **Refactor** restructuring relations or inheritance, check that reference's steps 5 and 9 before moving anything.
 
 ### Testing gate
@@ -56,6 +57,7 @@ Read these from the `nalgene-mode` plugin. Do not copy their contents into this 
 
 - **Map blast radius before proposing.** Before inserting, renaming, or altering any model's state, check the canonical model's state behavior, then the custom model's state behavior, analyze impact, and report it with a statechart before anything reaches openspec.
 - Full procedure: this plugin's own `playbooks/state-change-impact.md`. Copy its steps into the todo list ahead of non-negotiable 3's `openspec-gate` step.
+- **Not inside a spike.** A `design-spike` prototype is throwaway code, so this gate doesn't fire for it. It fires before the proposal the spike feeds, and the spike's observed results go into its impact report.
 - This gate ends in a stop-and-ask: don't let the matched playbook or non-negotiable 3 carry the work into `openspec-gate` until the user has confirmed the reported impact.
 
 ### Commit gate

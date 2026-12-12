@@ -2,6 +2,8 @@
 
 Build order for a new Odoo module or capability, condensed from [Server Framework 101](https://www.odoo.com/documentation/18.0/developer/tutorials/server_framework_101.html). Odoo-specific — skip entirely on a non-Odoo project. Each step assumes the ones above it are settled; doing them out of order means redoing work.
 
+If step 1 finds more than one plausible way to extend and the design is unsolved, run `nalgene-mode`'s `design-spike` before step 2.
+
 1. **Reuse check** — apply **principle-odoo-reuse-extend** before touching anything else: search Community then Enterprise for a model, mixin, view, or wizard that already covers this, in full or in part.
 2. **Scaffold** — `__manifest__.py` (`depends`, `data`, `installable`), standard folders (`models/`, `views/`, `security/`).
 3. **Models & fields** — `_name`, basic field types. The data shape, before any UI or logic touches it.
