@@ -38,6 +38,8 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Core**
 
+- **Laziness Protocol.** About to write new code, a script, or an abstraction, or doing a manual step a second time. Search for what exists first, reuse a well-tested library, automate or extract the repeat. No copy-paste, no design pattern chosen to skip the design thinking.
+- **Anticipate Needs.** A request is about to become a design or implementation decision. Separate the request, the intent and the need, weigh the factors that fit the project's size (business, functionality, performance, security, scalability), and decide on the need, not only the words. No unrequested scope, no silent override, no deciding what is the person's.
 - **Minimize Reader Load.** Writing or reviewing a diff. Favor the version a reviewer can hold in their head — fewer layers, less hidden state, no comments that restate the code.
 - **Outcome-Oriented Execution.** Planning a multi-step change, migration, or rewrite with explicit phases. Converge on the target shape, don't let a temporary compatibility state become permanent.
 - **Report, Don't Recommend.** Presenting options, research findings, or a comparison the person will decide on. Describe tradeoffs; don't resolve the decision for them, even with a hedge.
@@ -52,7 +54,7 @@ No **Framework** entries currently — every stack-specific principle discovered
 
 ## Steps
 
-1. Restate the goal and the check that proves it's done, in one or two sentences. If either is missing, ask once.
+1. Restate the goal and the check that proves it's done, in one or two sentences. If either is missing, ask once. For work that will lead to a design decision, also name the need behind the request and the size tier, per **principle-anticipate-needs**.
 2. Pick the playbook. Say which one and why.
 3. Read `openspec-gate`'s `SKILL.md` in full and follow it, unless trivial (say why if skipped) — its `disable-model-invocation: true` blocks the `Skill` tool, so load it from disk like the Principles section (see `docs/harness/claude-code.md`; no such restriction on Cursor).
 4. Follow the playbook. Name the principle that shaped any non-obvious choice, citing only ones whose leaf you actually read this run.

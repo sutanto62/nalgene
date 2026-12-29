@@ -1,9 +1,11 @@
 # 4. Steer with principle names
 
-Six one-rule skills you invoke by name mid-task, in plain language, to redirect the agent without restating the whole instruction:
+Eight one-rule skills you invoke by name mid-task, in plain language, to redirect the agent without restating the whole instruction:
 
 | Say this | To get |
 |---|---|
+| "apply laziness-protocol" | search for what exists, reuse a tested library, automate or extract the repeat; no copy-paste, no pattern chosen to dodge the design |
+| "apply anticipate-needs" | name the need behind the request, weigh the factors that fit the project's size, and decide on that; no extra scope, no silent override |
 | "apply fix-root-causes" | trace the symptom back to the first wrong decision, don't patch where it surfaced |
 | "apply prove-it-works" | run it and show the real output, not "should work now" |
 | "apply minimize-reader-load" | the smallest diff a reviewer can hold in their head, no padding |
@@ -14,13 +16,13 @@ Six one-rule skills you invoke by name mid-task, in plain language, to redirect 
 apply prove-it-works before you report this as fixed
 ```
 
-`nalgene-mode`'s own `SKILL.md` has a **Principles** section grouping the five above under **Core** and **Verification**, with no `Framework` entries currently — it reads the matching leaf in full and applies it per playbook step without you asking. `tech-advisory` already cites `report-dont-recommend` in its own Present step, since presenting researched options without resolving the decision is exactly the situation this principle exists for. Naming one explicitly is for steering mid-task when you see the agent drifting — patching a symptom, claiming success without running anything, padding a diff, stalling a migration halfway, sliding a hedge into a recommendation, reaching for a new model before checking what already exists — not a prerequisite to invoking the others.
+`nalgene-mode`'s own `SKILL.md` has a **Principles** section grouping the eight above under **Core** and **Verification**, with no `Framework` entries currently — it reads the matching leaf in full and applies it per playbook step without you asking. `tech-advisory` already cites `report-dont-recommend` in its own Present step, since presenting researched options without resolving the decision is exactly the situation this principle exists for. Naming one explicitly is for steering mid-task when you see the agent drifting — patching a symptom, claiming success without running anything, padding a diff, building exactly the words of a ticket that miss the need, copy-pasting or hand-rolling what a library already does, stalling a migration halfway, sliding a hedge into a recommendation, reaching for a new model before checking what already exists — not a prerequisite to invoking the others.
 
 A stack-specific style — Odoo's reuse-and-extend gate, web/SPA's shared-client gate, backend's contract/compat/layering/security/performance gates, or a personal/team workflow — doesn't go in `nalgene-mode`'s own `Framework` section at all. It ships as a separate sibling plugin with its own router that routes through `nalgene-mode`'s playbooks and adds its own gate(s) on top, the way `odoo-mode`, `web-mode`, and `backend-mode` do. See [the odoo-mode plugin](../../../odoo-mode/README.md), [the web-mode plugin](../../../web-mode/README.md), and [the backend-mode plugin](../../../backend-mode/README.md) for worked examples — `backend-mode` in particular shows that a sibling plugin isn't limited to one gate, when the stack's own concerns (contract-first, compatibility, layering, security, performance) genuinely don't reduce to a single principle — and that a gate itself can carry a skip condition (layering applies only once a project has actually grown a convention to match) — and the note at the end of [page 2](./02-nalgene-mode.md#sibling-plugins) for when to reach for a sibling plugin instead of a `Framework` entry here.
 
 ## Adding a new principle
 
-A principle is one file, `skills/principle-<kebab-title>/SKILL.md`: `name`, a `description` that starts with "Apply when ...", `disable-model-invocation: true`, then a short body with a **Why** (the cost of skipping it) and a **Pattern** (the concrete steps). Keep it to one page — the five generic principles are the template to copy.
+A principle is one file, `skills/principle-<kebab-title>/SKILL.md`: `name`, a `description` that starts with "Apply when ...", `disable-model-invocation: true`, then a short body with a **Why** (the cost of skipping it) and a **Pattern** (the concrete steps). Keep it to one page — the generic principles are the template to copy.
 
 Where it gets wired in depends on its scope:
 

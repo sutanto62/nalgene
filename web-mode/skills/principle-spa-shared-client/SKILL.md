@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # SPA: share the client, don't duplicate it
 
+This is the SPA-specific form of nalgene-mode's **principle-laziness-protocol**.
+
 A frontend SPA that talks to a backend through a generated (OpenAPI/GraphQL codegen) or hand-rolled API client only pays off the "one client" idea if every feature actually goes through it. Left unchecked, each feature's data-fetching code tends to instantiate its own client configuration instead, and each place that needs the session token tends to read it from storage directly instead of through whatever the app's single source of session truth is. In a monorepo with more than one such app sharing a backend, each app usually also carries its *own* copy of the generated client, which can drift from its siblings with nothing to catch it.
 
 **Why:** every duplicate client instantiation is a place a backend contract change, a new auth header, or a changed base URL has to be applied by hand and can be missed. Every extra place that reads the session token from storage is a place a logout or token-refresh bug can hide. Registering HTTP interceptors somewhere other than app bootstrap (e.g. inside a component that re-renders) stacks duplicate interceptors silently. None of this shows up as a bug until the one copy that got missed is the one a user hits.
