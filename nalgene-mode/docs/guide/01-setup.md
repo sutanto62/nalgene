@@ -19,7 +19,7 @@ Or the shell equivalent: `claude plugin marketplace add sutanto62/nalgene` / `cl
 - `how` / `why` — read-only investigation.
 - `openspec-gate` / `openspec-explore` — the spec gate and its read-only lookup.
 - `nalgene-help` — "which skill for X", no work done.
-- Four `principle-*` skills you invoke by name mid-task.
+- Seven `principle-*` skills you invoke by name mid-task.
 - `agents/nalgene-explorer` — the bundled read-only subagent `how` and `why` share.
 
 No model picker and no rules file to write — nalgene-mode doesn't route by model yet. If that changes, this page is where it'll be documented.

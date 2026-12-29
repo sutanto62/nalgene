@@ -10,7 +10,7 @@ Scaffolds a skill in this repo's house voice, then validates and lightly evaluat
 
 ## 1. Capture intent
 
-Settle three things before writing anything, in one pass, not an interview: what should the skill make the agent do, what phrases or contexts should trigger it, and what should the output look like. If the conversation already shows the workflow (e.g. "turn what we just did into a skill"), pull answers from it instead of asking. If the user proposes a plugin or name, still check it in step 2 — a plausible-sounding suggestion ("put it in web-mode since it's SPA-adjacent") can still be a scope mismatch once you read that plugin's own description.
+Settle three things before writing anything, in one pass, not an interview: what should the skill make the agent do, what phrases or contexts should trigger it, and what should the output look like. Before scaffolding, search the existing skills, playbooks and principles for overlap; extend one instead of adding a near-duplicate, per **principle-laziness-protocol**. If the conversation already shows the workflow (e.g. "turn what we just did into a skill"), pull answers from it instead of asking. If the user proposes a plugin or name, still check it in step 2 — a plausible-sounding suggestion ("put it in web-mode since it's SPA-adjacent") can still be a scope mismatch once you read that plugin's own description.
 
 ## 2. Place it
 

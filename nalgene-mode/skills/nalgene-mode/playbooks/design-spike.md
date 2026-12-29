@@ -2,7 +2,7 @@
 
 Tries two or three alternatives for an unsolved design and reports what each one did. The output is evidence for a proposal, not code to merge. **openspec-gate** doesn't apply — there's no behavior to spec yet; the spike feeds the proposal's Unknowns note.
 
-1. Frame it. Write the question, the alternatives (two or three; ask once if you have fewer than two), the assumption each one rests on, and the observation that would confirm or break it. Add a time limit per alternative.
+1. Frame it. Write the question, the alternatives (two or three; ask once if you have fewer than two; when something existing could plausibly cover it, make "reuse or extend it" one of them, per **principle-laziness-protocol**), the assumption each one rests on, and the observation that would confirm or break it. Add a time limit per alternative.
 2. Isolate. One worktree per alternative, on a `spike/<name>` branch. Run one agent per alternative, at most 3 at once. Each works only in its own worktree.
 3. Build the smallest thing that exercises the real path. No polish, no tests beyond what the observation needs. Stop at the time limit and report what you have.
 4. Observe per **principle-prove-it-works**: run it and keep the real output. "Should work" doesn't count; an alternative you couldn't run is reported as not run.

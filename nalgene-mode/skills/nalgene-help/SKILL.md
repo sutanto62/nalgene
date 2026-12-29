@@ -22,6 +22,7 @@ Answer the question. Don't start the work — that's `nalgene-mode`'s job, and a
 | Just need a change proposed, validated, or archived | `/openspec-gate` |
 | Verify a SQL/ORM change doesn't regress query cost (EXPLAIN ANALYZE before/after) | `/check-sql-performance` |
 | Scaffold a new skill, validate it against the Agent Skills spec, evaluate it | `/create-a-skill` |
+| Steer toward reusing and automating, not rewriting or copy-pasting | `/principle-laziness-protocol` |
 | Steer mid-task toward root-causing, not patching | `/principle-fix-root-causes` |
 | Steer toward proving a claim instead of asserting it | `/principle-prove-it-works` |
 | Steer toward a smaller, more readable diff | `/principle-minimize-reader-load` |

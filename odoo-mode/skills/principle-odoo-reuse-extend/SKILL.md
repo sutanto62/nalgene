@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Odoo: reuse and extend before creating
 
-Odoo ships a large surface in Community and Enterprise. A new feature is often a thin `_inherit` away from something that already exists, not a reason to start a module from scratch.
+Odoo ships a large surface in Community and Enterprise. This is the Odoo-specific form of nalgene-mode's **principle-laziness-protocol**. A new feature is often a thin `_inherit` away from something that already exists, not a reason to start a module from scratch.
 
 **Why:** a model, view, or wizard built fresh duplicates fields, security rules, and upgrade-path maintenance that CE or EE already carries, and a later Odoo upgrade can silently fix or change behavior you just reimplemented from scratch. The same waste shows up one level higher, in the dependency graph: a custom module that `depends` on another custom module ties two unrelated features' install, upgrade, and uninstall lifecycles together, and that coupling tends to spread silently until the whole custom tree is one tangled unit nobody can touch in isolation.
 

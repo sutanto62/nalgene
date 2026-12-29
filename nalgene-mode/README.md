@@ -15,7 +15,7 @@ A minimal, stack-agnostic agent workflow plugin for Cursor and Claude Code: one 
 - **`openspec-gate`** — drives `openspec`'s propose → validate → implement → archive loop. Called by `nalgene-mode` for any change that touches behavior, an API, or more than one module; invoke directly for anything else.
 - **`openspec-explore`** — read-only: what does openspec already document about this? Used by `how`, or standalone.
 - **`nalgene-help`** — answers "which skill for X" without spending tokens doing work. Type `/nalgene-help <question>`.
-- **`principle-*`** — one-rule skills you invoke by name mid-task to redirect the agent: `fix-root-causes`, `prove-it-works`, `minimize-reader-load`, `outcome-oriented-execution`, `report-dont-recommend`. No stack-specific principles live here — see `odoo-mode`'s `principle-odoo-reuse-extend` and `web-mode`'s `principle-spa-shared-client` in their own sibling plugins.
+- **`principle-*`** — one-rule skills you invoke by name mid-task to redirect the agent: `laziness-protocol`, `fix-root-causes`, `prove-it-works`, `minimize-reader-load`, `outcome-oriented-execution`, `report-dont-recommend`, `measure-query-cost`. No stack-specific principles live here — see `odoo-mode`'s `principle-odoo-reuse-extend` and `web-mode`'s `principle-spa-shared-client` in their own sibling plugins.
 - **`agents/nalgene-explorer`** — the plugin's own read-only, general-purpose subagent, shared by `how` and `why`. Bundled rather than relying on a host's built-in equivalent, so both skills work the same in Cursor and Claude Code.
 
 ## Install
@@ -41,11 +41,11 @@ Mid-task, steer it by naming a principle directly: "apply prove-it-works, show m
 
 ## Guide
 
-[`docs/guide/`](./docs/guide/README.md) walks through setup, routing, investigation, steering, and the gate with realistic prompts. [`docs/harness/`](./docs/harness/) covers the Claude Code vs. Cursor differences relevant to authoring or editing a skill. Extending or updating nalgene itself? [`docs/pstack-reference.md`](./docs/pstack-reference.md) maps nalgene's scaled-down shape against [`pstack`](https://github.com/cursor/plugins/tree/main/pstack), the larger sibling project it's descended from.
+[`docs/guide/`](./docs/guide/README.md) walks through setup, routing, investigation, steering, and the gate with realistic prompts. [`docs/harness/`](./docs/harness/) covers the Claude Code vs. Cursor differences relevant to authoring or editing a skill.
 
 ## Status
 
-v1: router + openspec gate + 5 general principles + `how` + `why` + `teach` + `tech-advisory` + `plain-speech`. `nalgene-mode`'s own `Framework` section in its Principles is empty by design — every stack-specific action principle discovered so far shipped as a sibling plugin instead (see below).
+v1: router + openspec gate + 7 general principles + `how` + `why` + `teach` + `tech-advisory` + `plain-speech`. `nalgene-mode`'s own `Framework` section in its Principles is empty by design — every stack-specific action principle discovered so far shipped as a sibling plugin instead (see below).
 
 `how` keeps its Odoo explorer/explainer track inline (the first framework-specific pair — others follow the same pattern: `references/explorer-prompt-<name>.md` + `references/explainer-prompt-<name>.md`, plus a routing line in `how`'s SKILL.md), and `teach` keeps its Odoo paragraph in `skills/teach/references/stack-overviews.md`. Both are *exploration* tracks baked into those skills' own track systems, not into `nalgene-mode`'s router/Framework machinery, so they didn't move when the action-side Odoo support did — there's no sibling-plugin mechanism yet for extending another plugin's exploration tracks from outside. `why` has no Odoo track yet — add a `references/sources/code-archaeology-odoo.md` if a real question ever needs layer-aware git history. `worktree-cleanup` is the fourth playbook, since disk-reclamation is a different workflow shape than a code change; its own per-ecosystem reference (`references/worktree-caches.md`) covers Odoo, Android, iOS, Node.js, and Golang cache and simulator cleanup. `tech-advisory` has its own, smaller playbook set (`landscape`, `known-issue`, `compare-options`) for picking research angles by what's driving the ask, independent of `nalgene-mode`'s own playbooks.
 
