@@ -27,7 +27,7 @@ Read these from the `nalgene-mode` plugin. Do not copy their contents into this 
 |---|---|
 | Shared mode (Principles index, non-negotiables, playbook catalog, todo-list convention) | `nalgene-mode`'s own `nalgene-mode` skill |
 | Shared playbooks | `nalgene-mode/playbooks/<name>.md` |
-| General principle leaves (`fix-root-causes`, `prove-it-works`, `minimize-reader-load`, `outcome-oriented-execution`, `report-dont-recommend`) | `nalgene-mode`'s `principle-*` skills |
+| General principle leaves (`laziness-protocol`, `anticipate-needs`, `fix-root-causes`, `prove-it-works`, `minimize-reader-load`, `outcome-oriented-execution`, `report-dont-recommend`, `measure-query-cost`) | `nalgene-mode`'s `principle-*` skills |
 | openspec gate | `nalgene-mode`'s `openspec-gate` skill |
 | "How does X work" before changing something | `nalgene-mode`'s `how` skill |
 

@@ -28,7 +28,7 @@ Read these from the `nalgene-mode` plugin. Do not copy their contents into this 
 |---|---|
 | Shared mode (Principles index, non-negotiables, playbook catalog, todo-list convention) | `nalgene-mode`'s own `nalgene-mode` skill |
 | Shared playbooks | `nalgene-mode/playbooks/<name>.md` |
-| General principle leaves (`fix-root-causes`, `prove-it-works`, `minimize-reader-load`, `outcome-oriented-execution`, `report-dont-recommend`) | `nalgene-mode`'s `principle-*` skills |
+| General principle leaves (`laziness-protocol`, `anticipate-needs`, `fix-root-causes`, `prove-it-works`, `minimize-reader-load`, `outcome-oriented-execution`, `report-dont-recommend`, `measure-query-cost`) | `nalgene-mode`'s `principle-*` skills |
 | openspec gate | `nalgene-mode`'s `openspec-gate` skill |
 | "How does X work", including the Community → Enterprise → Custom exploration track | `nalgene-mode`'s `how` skill |
 
@@ -55,7 +55,7 @@ Read these from the `nalgene-mode` plugin. Do not copy their contents into this 
 
 ### State gate
 
-- **Map blast radius before proposing.** Before inserting, renaming, or altering any model's state, check the canonical model's state behavior, then the custom model's state behavior, analyze impact, and report it with a statechart before anything reaches openspec.
+- **Map blast radius before proposing.** This is the Odoo-specific form of **principle-anticipate-needs**: look past the request at what a state change actually touches. Before inserting, renaming, or altering any model's state, check the canonical model's state behavior, then the custom model's state behavior, analyze impact, and report it with a statechart before anything reaches openspec.
 - Full procedure: this plugin's own `playbooks/state-change-impact.md`. Copy its steps into the todo list ahead of non-negotiable 3's `openspec-gate` step.
 - **Not inside a spike.** A `design-spike` prototype is throwaway code, so this gate doesn't fire for it. It fires before the proposal the spike feeds, and the spike's observed results go into its impact report.
 - This gate ends in a stop-and-ask: don't let the matched playbook or non-negotiable 3 carry the work into `openspec-gate` until the user has confirmed the reported impact.

@@ -32,7 +32,7 @@ Read these from the `nalgene-mode` plugin. Do not copy their contents into this 
 |---|---|
 | Shared mode (Principles index, non-negotiables, playbook catalog, todo-list convention) | `nalgene-mode`'s own `nalgene-mode` skill |
 | Shared playbooks | `nalgene-mode/playbooks/<name>.md` |
-| General principle leaves (`fix-root-causes`, `prove-it-works`, `minimize-reader-load`, `outcome-oriented-execution`, `report-dont-recommend`) | `nalgene-mode`'s `principle-*` skills |
+| General principle leaves (`laziness-protocol`, `anticipate-needs`, `fix-root-causes`, `prove-it-works`, `minimize-reader-load`, `outcome-oriented-execution`, `report-dont-recommend`, `measure-query-cost`) | `nalgene-mode`'s `principle-*` skills |
 | SQL/ORM query-cost gate | `nalgene-mode`'s `check-sql-performance` skill and `principle-measure-query-cost` |
 | openspec gate | `nalgene-mode`'s `openspec-gate` skill |
 | "How does X work" before changing something | `nalgene-mode`'s `how` skill |
@@ -44,6 +44,8 @@ Read these from the `nalgene-mode` plugin. Do not copy their contents into this 
 3. Apply `nalgene-mode`'s own non-negotiables (openspec-gate before code on anything touching behavior or a public interface, **how** before a nontrivial change, **check-sql-performance** wherever a diff touches a SQL transaction). Do not re-list them here.
 4. Apply the **Backend gates** below wherever the matched playbook's own step would otherwise have you write a handler/consumer, change a contract or schema, touch a request/event boundary, add concurrency, or verify with tests — each gate only fires when the project is in scope; see Detection.
 5. For `feature` or `bug-fix`, the Contract gate opens the per-stack build order: follow `references/golang-feature.md` (Go) or `references/nodejs-feature.md` (Node.js) instead of improvising one, the same way `odoo-mode` and `web-mode` open their own build orders from their first gate.
+
+These gates are the always-on, stack-specific form of nalgene-mode's **principle-anticipate-needs** factors (compatibility, security, performance). That principle sets how deep to go for the project's size; each gate below still fires on its own trigger.
 
 ### Contract gate
 
